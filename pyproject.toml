@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autoccm"
+dynamic = ["version"]
+description = "IoTtalk device-feature and Join Function generation, served over MCP"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=2.4,<3",
+    "openai>=3.76,<4",
+    "pydantic>=2.9,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9,<10"]
+
+[project.scripts]
+autoccm-mcp = "autoccm.mcp_server:main"
+
+[tool.setuptools]
+packages = ["autoccm", "autoccm.tools"]
+
+[tool.setuptools.dynamic]
+version = { attr = "autoccm.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
